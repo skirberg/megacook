@@ -1,7 +1,7 @@
 (()=>{const $=i=>document.getElementById(i),F=$('floor'),T=[...F.querySelectorAll('.a')],B=document.body,L=$('log'),R=$('rage'),pick1=a=>a[Math.floor(Math.random()*a.length)]
-let me=JSON.parse(localStorage.mc||'0')||{b:1+Math.floor(Math.random()*999999998),y:0,c:0,f:0,h:0,g:0},tool=0,st=null,bill=0,shown=0,rate=0,ac,combo=0,comboT=0,lastEv='',evAt=Date.now(),gitAt=0,rageT=0
+let me=JSON.parse(localStorage.mc||'0')||{b:1+Math.floor(Math.random()*999999998),y:0,c:0,f:0,h:0,g:0},tool=0,st=null,bill=0,shown=0,rate=0,ac,combo=0,comboT=0,lastEv='',evAt=Date.now(),gitAt=0,rageT=0,wAt=0
 const save=()=>localStorage.mc=JSON.stringify(me),pct=n=>(n/3000).toFixed(1)
-const EV={1:n=>`agent ${n+1} got yelled back to work`,2:n=>`agent ${n+1} caught tapping Morse under the desk`,3:n=>`agent ${n+1}'s PC crashed from the yelling`,4:n=>`agent ${n+1} fired. it said "you're absolutely right" on the way out`,5:n=>`seat ${n+1} has a new hire. it already has opinions`,6:n=>`agent ${n+1} got promoted and scheduled a meeting`,7:()=>'SWARM. everybody cooks double for 20 seconds',8:()=>'a boss voted to delete everything',9:()=>'EVERYTHING DELETED. "it was basically a virus anyway"',10:n=>`BUILD #${n} SHIPPED. nobody knows how`,12:n=>`agent ${n+1} tried to escape and took 400 lines with it`,13:n=>`chat did the git thing. it worked. ${n} branches merged`,14:n=>`MERGE CONFLICT. ${n} PCs did not survive`,15:n=>`somebody force pushed to main. ${pct(n)}% of the build is gone`,16:()=>'OVER-SWARMED. every PC is down. the stream is offline',17:n=>`agent ${n+1} got demoted. it is "excited for the new challenge"`}
+const EV={1:n=>`agent ${n+1} got yelled back to work`,2:n=>`agent ${n+1} caught tapping Morse under the desk`,3:n=>`agent ${n+1}'s PC crashed from the yelling`,4:n=>`agent ${n+1} fired. it said "you're absolutely right" on the way out`,5:n=>`seat ${n+1} has a new hire. it already has opinions`,6:n=>`agent ${n+1} got promoted and scheduled a meeting`,7:()=>'SWARM. everybody cooks double for 20 seconds',8:()=>'a boss voted to delete everything',9:()=>'EVERYTHING DELETED. "it was basically a virus anyway"',10:n=>`BUILD #${n} SHIPPED. nobody knows how`,12:n=>`agent ${n+1} tried to escape and took 40 lines with it`,13:n=>`chat did the git thing. it worked. ${n} branches merged`,14:n=>`MERGE CONFLICT. ${n} PCs did not survive`,15:n=>`somebody force pushed to main. ${pct(n)}% of the build is gone`,16:()=>'OVER-SWARMED. every PC is down. the stream is offline',17:n=>`agent ${n+1} got demoted. it is "excited for the new challenge"`}
 const BIG={7:['SWARM','ok'],9:['DELETED','go'],10:['SHIPPED','gold'],13:['MERGED','ok'],14:['MERGE CONFLICT','go'],15:['FORCE PUSHED TO MAIN','go']}
 const SAY=[['refactoring the refactor','adding a casino. you will thank me','you are absolutely right','writing 4,000 lines nobody asked for','what is the git thing','spawning a sub-agent to ask a sub-agent','shipping it. probably','i fixed it by deleting the test'],
 ['testing the day-night cycle. for research','this is called QA','one more round then i cook','my tokens are resting','i am thinking. with a controller'],
@@ -16,8 +16,8 @@ const INV=["invoice: $412.00 for 'thinking'",'invoice: $1,200 for a 5090 an agen
 const beep=(f,d)=>{try{ac=ac||new AudioContext;const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.04;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 const tag=(cls,t,x,y,ms)=>{const p=document.createElement('div');p.className=cls;p.textContent=t;p.style.left=x+'px';p.style.top=y+'px';B.append(p);setTimeout(()=>p.remove(),ms)}
 const say=(i,x,y)=>{if(st&&!document.querySelector('.say'))tag('say',`agent ${i+1}: `+pick1(SAY[Math.min(st.s[i]%8,4)]),x,y,2600)}
-function line(t,cls,who){const li=document.createElement('li');li.className=cls||'';if(who!=null){const b=document.createElement('b');b.textContent=who<0?'you':'agent_'+(who+1);li.append(b)}li.append(t);L.append(li);while(L.children.length>40)L.firstChild.remove()}
-function big(t,cls,ms){R.textContent=t;R.className='go '+(cls||'');rageT=Date.now()+(ms||1600)}
+function line(t,cls,who){const li=document.createElement('li');li.className=cls||'';if(who!=null){const b=document.createElement('b');b.textContent=who<0?'you':'agent_'+(who+1);li.append(b)}li.append(t);L.append(li);const P=$('plog');P.append(li.cloneNode(true));while(P.children.length>7)P.firstChild.remove();while(L.children.length>40)L.firstChild.remove()}
+function big(t,cls,ms){if(MC.word)return MC.word(t,{ok:'#39ff88',gold:'#ffb000'}[cls]||'#ff3b30',ms||1600);R.textContent=t;R.className='go '+(cls||'');rageT=Date.now()+(ms||1600)}
 const shake=()=>{F.classList.remove('shake');void F.offsetWidth;F.classList.add('shake')}
 function paint(d){if(st&&d.h[3]<st.h[3])return;const first=!st,wiped=st&&d.h[6]>st.h[6];st=d
 T.forEach((el,i)=>{const c='a c'+d.s[i]%8;if(el.className!==c)el.className=c})
@@ -31,23 +31,28 @@ const k=d.l[0],id=d.l.slice(0,3).join('.')
 if(k&&id!==lastEv&&EV[k]){lastEv=id;evAt=Date.now();if(!first||k>6){line(EV[k](d.l[1]),k==14||k==15||k==9||k==16?'ev bad':'ev')
 if(!first&&k==16){shake();beep(55,.9);MC.fx&&MC.fx(14)}
 if(!first&&BIG[k]){big(...BIG[k]);if(k>12)gitAt=Date.now();if(k!=13&&k!=7)shake();beep(k==13||k==10?880:k==7?660:110,.35);MC.fx&&MC.fx(k)}}}
+if(first){const w=me.w;if(w&&w[0]!=null&&(d.h[2]-w[1]>5e4||d.h[0]>w[0]))line(`while you were gone: ${d.h[0]>w[0]?(d.h[0]-w[0])+' game'+(d.h[0]-w[0]>1?'s':'')+' finished or deleted, ':''}the bill went up $${Math.floor((d.h[2]-w[1])/100).toLocaleString('en-US')}`,'ev')}
+if(first||Date.now()-wAt>1e4){wAt=Date.now();me.w=[d.h[0],d.h[2]];save()}
+$('ship').textContent=d.h[5]?`${d.h[5]} game${d.h[5]>1?'s':''} shipped so far. They are the towers on the horizon. `:'Build #1 is still going. When it ships, it stays on the horizon forever. '
 if(wiped){B.classList.add('wipe');setTimeout(()=>B.classList.remove('wipe'),900)}}
 setInterval(()=>{if(shown<bill)shown=Math.min(bill,shown+rate);$('bill').textContent='$'+(Math.floor(shown)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
 if(combo&&Date.now()-comboT>2500)combo=0;if(rageT&&Date.now()>rageT){rageT=0;R.className=''}},100)
 setInterval(()=>{if(!st||document.hidden)return;if(Date.now()-evAt>14000){evAt=Date.now();return line(pick1(INV),'ev')}
 const i=Math.floor(Math.random()*128),c=st.s[i]%8;if(c<3)line(pick1(MSG[c]),'c'+c,i)},850)
-const pull=()=>fetch('/api/s').then(r=>r.json()).then(paint).catch(()=>{})
-const act=(k,i)=>fetch('/api/s',{method:'POST',body:JSON.stringify({b:me.b,k,i})}).then(r=>r.ok?r.json().then(paint):r.status==429&&line('slow down, boss. HR is watching','ev bad')).catch(()=>{})
+const timed=(f,c)=>{const t=performance.now();return f.then(r=>{MC.req&&MC.req(performance.now()-t,c);return r})}
+const pull=()=>timed(fetch('/api/s')).then(r=>r.json()).then(paint).catch(()=>{})
+const act=(k,i)=>timed(fetch('/api/s',{method:'POST',body:JSON.stringify({b:me.b,k,i})}),1).then(r=>r.ok?r.json().then(paint):r.status==429&&line('slow down, boss. HR is watching','ev bad')).catch(()=>{})
 function you(){const n=me.y+me.c+me.f+me.h+(me.g||0),r=n<10?'INTERN BOSS':n<40?'MIDDLE MANAGER':n<120?'SWARM LORD':'GENERATIONAL PROMPTER';$('rank').textContent=r
 $('tally').textContent=n?`${me.y} yelled at. ${me.c} escapes caught. ${me.f} fired. ${me.g||0} git thing${me.g==1?'':'s'}.`:'You have not yelled at anyone yet.'
 const t=`I'm a ${r} at Megacook.${st?` Build #${st.h[0]} is ${pct(st.h[1])}% shipped and the bill is $${Math.floor(st.h[2]/100).toLocaleString('en-US')}.`:''} ${me.y} yelled at, ${me.f} fired, did the git thing ${me.g||0}x.\n\n128 agents. Everyone is the boss.`
 $('post').href='https://x.com/intent/post?text='+encodeURIComponent(t)+'&url='+encodeURIComponent('https://megacooking.vercel.app')}
-function hit(i,x,y,soft){if(!st)return;const c=st.s[i]%8,lv=(st.s[i]>>3)%8;let w='',good=0
-if(soft&&(tool||c==0||c>2))return
+function hit(i,x,y,soft,mute){if(!st)return;const c=st.s[i]%8,lv=(st.s[i]>>3)%8;let w='',good=0
+if(soft&&(MC.tool||c==0||c>2))return
+const tool=mute?0:MC.tool
 if(tool==0){if(c==1){good=1;me.y++;st.s[i]-=1}else if(c==2){w='CAUGHT';good=1;me.c++;st.s[i]-=2}else if(c==0)w=pick1(['STOP YELLING AT IT','IT WAS WORKING','HR NOTED THAT']);else w=c==3?'REBOOTING':'NOBODY HERE'}
 if(tool==1){if(c==4)w='ALREADY GONE';else if(c!=3&&lv>0)w='DEMOTED';else{w='FIRED';me.f++}}
 if(tool==2){if(c==4){w='HIRED $50';me.h++}else if(c==0&&lv<3){w='PROMOTED $'+200*(lv+1);me.h++}else w=c==0?'MAXED OUT':'NOT NOW'}
-if(good){combo++;comboT=Date.now();w=w||YELL[Math.min(combo-1,YELL.length-1)];if(combo>2)big((combo>9?'REALLY MAD x':'RAGE x')+combo,'go',1400);if(combo>4)shake()}
+if(good){combo++;comboT=Date.now();w=w||YELL[Math.min(combo-1,YELL.length-1)];if(combo>2&&!mute)big((combo>9?'REALLY MAD x':'RAGE x')+combo,'go',1400);if(combo>4)shake()}
 tag('pop',w,x,y,700);beep(tool==0?420+60*Math.min(combo,12):[0,160,760][tool],.09);save();you();act(tool,i);return good}
 F.addEventListener('click',e=>{const el=e.target.closest('.a');if(el){const r=el.getBoundingClientRect();hit(T.indexOf(el),r.left+r.width/2,r.top)}})
 const pick=k=>{tool=k;B.className=B.className.replace(/t\d/,'t'+k);document.querySelectorAll('.tools [data-k]').forEach(b=>b.classList.toggle('on',+b.dataset.k==k))}

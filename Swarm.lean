@@ -27,6 +27,8 @@ structure W where
 
 def SEATS := 128
 def TARGET := 300000
+/-- If nobody watches, the office still works. The next visitor gets up to a day of it, played forward. -/
+def CATCHUP := 86400
 
 def fresh : List Seat := (List.range SEATS).map fun i => ⟨i, .cook, 0, 0⟩
 
@@ -47,7 +49,7 @@ def seatTick (seed tick : Nat) (s : Seat) : Seat :=
 
 def gain (boost : Nat) (s : Seat) : Nat := match s.st with | .cook => (1 + s.lvl) * boost | _ => 0
 def cost (s : Seat) : Nat := match s.st with | .cook => 3 * (1 + s.lvl) | .slack => 3 | .esc => 5 | .down => 1 | .empty => 0
-def loss (s : Seat) : Nat := match s.st with | .esc => if s.t ≥ 45 then 400 else 0 | _ => 0
+def loss (s : Seat) : Nat := match s.st with | .esc => if s.t ≥ 45 then 40 else 0 | _ => 0
 def sum (f : Seat → Nat) (l : List Seat) : Nat := l.foldl (fun a s => a + f s) 0
 def push (w : W) (e : Nat × Nat × Nat) : List (Nat × Nat × Nat) := (e :: w.log).take 10
 
@@ -213,12 +215,12 @@ def handle (line : String) : String :=
       match rest with
       | boss :: kind :: seat :: n :: st =>
         let w := dec now st
-        let w := ticks (min (now - w.tick) 900) w
+        let w := ticks (min (now - w.tick) CATCHUP) w
         enc (act { w with tick := max w.tick now } boss kind seat n)
       | _ => "bad"
     else
       let w := dec now rest
-      enc { ticks (min (now - w.tick) 900) w with tick := max w.tick now }
+      enc { ticks (min (now - w.tick) CATCHUP) w with tick := max w.tick now }
   | _ => "bad"
 
 partial def serve (i o : IO.FS.Stream) : IO Unit := do
@@ -229,7 +231,13 @@ partial def serve (i o : IO.FS.Stream) : IO Unit := do
 
 def esc (s : String) : String := ((s.replace "&" "&amp;").replace "<" "&lt;").replace ">" "&gt;"
 
-def page (tpl css js proof : String) : String :=
+/-- What the page says about itself is read from this file at build time, so it cannot go stale. -/
+def theorems (src : String) : List String :=
+  (src.splitOn "\n").filterMap fun l => if l.startsWith "theorem " then ((l.splitOn " ").getD 1 "") else none
+
+def page (tpl css js proof src sha : String) : String :=
+  let names := theorems src
+  let tpl := (((tpl.replace "{{LINES}}" (toString (src.splitOn "\n").length)).replace "{{COUNT}}" (toString names.length)).replace "{{SHA}}" sha).replace "{{NAMES}}" ("[" ++ ",".intercalate (names.map fun n => "\"" ++ n ++ "\"") ++ "]")
   let tiles := String.join ((List.range SEATS).map fun i => s!"<button class=a data-i={i} aria-label=\"agent {i + 1}\"><i></i></button>")
   (((tpl.replace "{{CSS}}" css).replace "{{JS}}" js).replace "{{TILES}}" tiles).replace "{{PROOF}}" (esc proof)
 
@@ -238,5 +246,5 @@ def main (args : List String) : IO Unit := do
     let src ← IO.FS.readFile "Swarm.lean"
     let a := (src.splitOn "/-! ## Proofs.").getD 1 ""
     let proof := "/-! ## Proofs." ++ (a.splitOn "/-! ## Wire").getD 0 ""
-    IO.println (page (← IO.FS.readFile "web/page.html") (← IO.FS.readFile "web/app.css") (← IO.FS.readFile "web/app.js") proof)
+    IO.println (page (← IO.FS.readFile "web/page.html") (← IO.FS.readFile "web/app.css") (← IO.FS.readFile "web/app.js") proof src (((← IO.getEnv "VERCEL_GIT_COMMIT_SHA").getD "local").take 7).toString)
   else serve (← IO.getStdin) (← IO.getStdout)

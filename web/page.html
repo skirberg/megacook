@@ -1,5 +1,5 @@
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Megacook LIVE: 128 agents build a game</title>
+<title>Megacook LIVE: 128 agents build a game</title><link rel=preload href=/a.woff2 as=font type=font/woff2 crossorigin>
 <meta name=description content="128 AI agents, one build, one bill, and everyone on the internet is the boss. Watch them build a game live. Type in chat and they do it. Sort of.">
 <meta property=og:title content="Megacook: do the git thing">
 <meta property=og:description content="128 agents. One build. Everyone is the boss. Nobody knows what git does.">
@@ -11,6 +11,7 @@
 <div class=hud><div><small id=bn>BUILD #1</small><h1 id=pc>0.0<u>%</u></h1></div><div class=bill><small>THE BILL</small><strong id=bill>$0.00</strong></div></div>
 <b id=rage></b>
 <div class=offl><b>OFFLINE</b><span>somebody over-swarmed the office. the bill is still running.</span></div>
+<div class=chair><div id=mebar hidden><i id=vu></i><button id=clip type=button>CLIP IT</button></div><button id=be type=button>BE THE BOSS</button><p id=bn2 role=status></p></div>
 <ul class=key><li class=k0>building<li class=k1>playing it instead<li class=k2>escaping<li class=k3>crashed<li class=k4>fired</ul>
 </section>
 <div class=tools><button data-k=0 class=on><kbd>1</kbd>YELL</button><button data-k=1><kbd>2</kbd>FIRE</button><button data-k=2><kbd>3</kbd>HIRE</button><button id=sw>SWARM</button><button id=del>DELETE <b id=dv>0/3</b></button></div>
@@ -21,10 +22,15 @@
 <form id=cmd><input id=q placeholder="tell them what to build" maxlength=80 autocomplete=off autocapitalize=off spellcheck=false enterkeyhint=send aria-label="tell the swarm what to build"><button>SEND</button></form></aside>
 </div>
 <main>
-<section class=you><h2 id=rank>INTERN BOSS</h2><p id=tally></p><a id=post target=_blank rel=noopener>post your shift</a></section>
-<section class=proof><h2>Written in Lean 4. Proved, not tested.</h2>
-<p>If one theorem below fails, the site does not deploy.</p>
-<pre>{{PROOF}}</pre>
-<p class=fine>Imaginary bill. Chat prompts stay in your browser. The daily ticket counts your words to score how rare they are and never keeps the prompt. Not affiliated with any streamer or AI lab.</p></section>
+<div id=hood>
+<section><h2>Under the floor</h2><p>That screen is a real web page inside the 3D world. Press its button. Your browser is drawing all of this at <b id=fps>60</b> frames a second.</p>
+<div id=panel><header><b>MEGACOOK</b> live, in 3D</header><ol id=plog></ol><footer><button id=py type=button>YELL AT THREE OF THEM</button><span id=pyn></span></footer></div></section>
+<section><h2>The wire</h2><p>The last message to the server came back in <b><span id=ms>...</span> ms</b>. Every orange block is something you did.</p></section>
+<section><h2>The rules</h2><p>The whole office is a row of numbers. Each bar is one agent, as tall as how long it has been doing that. One program of <b>{{LINES}} lines</b> moves them all.</p></section>
+<section><h2>The proofs</h2><p><b>{{COUNT}} theorems</b> say the bill never goes down and nobody ever gets out. If one fails, this site does not go live.</p><details><summary>read them</summary><pre>{{PROOF}}</pre></details></section>
+</div>
+<section class=you><h2 id=rank>INTERN BOSS</h2><p id=tally></p><a id=post target=_blank rel=noopener>post your shift</a>
+<p class=fine><span id=ship></span>Imaginary bill. Your camera and mic never leave this tab. Chat prompts stay in your browser. The daily ticket counts your words to score how rare they are and never keeps the prompt. Not affiliated with any streamer or AI lab. <a href=https://github.com/skirberg/megacook>the code</a>, version {{SHA}}</p></section>
 </main>
-<script>{{JS}}</script><script type=module src=/floor.js></script></body></html>
+<dialog id=cd><video id=cv controls playsinline loop autoplay></video><div><button id=cx type=button>SHARE IT</button><a id=cs>SAVE</a><button id=cc type=button onclick="cd.close()">CLOSE</button></div></dialog>
+<script>window.BUILD={names:{{NAMES}}}</script><script>{{JS}}</script><script type=module src=/floor.js></script></body></html>

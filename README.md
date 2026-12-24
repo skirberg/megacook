@@ -4,7 +4,7 @@
 
 Live: **https://megacooking.vercel.app**
 
-![The office during a merge conflict](docs/desktop.png)
+![The office at work, with the boss watching](docs/desktop.png)
 
 One shared stream. Leave the agents alone and they stop building and start playing the game, then try to escape, then crash. Everyone watching runs the same office:
 
@@ -18,6 +18,20 @@ One shared stream. Leave the agents alone and they stop building and start playi
 | **Type anything** | The git thing. Costs $100. It merges, or it is a merge conflict that takes PCs down, or somebody force pushes to main. |
 
 The bill is shared and only goes up.
+
+## Be the boss
+
+Press **BE THE BOSS** and your webcam cuts you out and puts you over the office. Yell out loud and the agents that were slacking go back to work. **CLIP IT** records ten seconds with the bill on it, ready to post. The cutout and the volume meter run in your tab, so no picture or sound is sent anywhere.
+
+## Under the floor
+
+Scroll down and the camera drops through the office into the four things that run it: the page, the wire, the rules and the proofs. All four show live data. The first is a real web page drawn inside the 3D scene with [HTML in Canvas](https://developer.chrome.com/blog/html-in-canvas) (Chrome 157 and up), and its button works. Other browsers get a drawn version of the same screen.
+
+## It keeps itself up to date
+
+- If nobody is watching, the office plays forward up to a day for the next visitor.
+- Every game that ships becomes a tower on the horizon, drawn from its build number.
+- The line count, the theorem list and the version on the page are read from the source at build time.
 
 ## The daily ticket
 
@@ -51,7 +65,7 @@ So it is formally verified that 128 agents can never leave, and that you can nev
 
 - `Swarm.lean` compiles to a native binary. With no arguments it reads one line of numbers (the office plus an action) and prints the next office. With `--html` it prints the page.
 - `api/s.js` keeps that binary running inside a Vercel Function and passes requests through it.
-- `web/floor.js` draws the office and the game in three.js. `web/app.js` is the chat.
+- `web/floor.js` draws the whole 3D world in three.js. `web/boss.js` is the webcam cutout and the clip recorder, loaded only when you press the button. `web/app.js` is the chat.
 - `api/og.js` draws the share image from the live state.
 
 Chat prompts never leave your browser. The server only learns that somebody did the git thing. The daily ticket is the exception: its words are hashed and counted to score rarity, and the prompt itself is not kept.
