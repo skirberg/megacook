@@ -1,5 +1,5 @@
 (()=>{const $=i=>document.getElementById(i),F=$('floor'),T=[...F.querySelectorAll('.a')],B=document.body,L=$('log'),R=$('rage'),pick1=a=>a[Math.floor(Math.random()*a.length)]
-let me=JSON.parse(localStorage.mc||'0')||{b:1+Math.floor(Math.random()*999999998),y:0,c:0,f:0,h:0,g:0},tool=0,st=null,bill=0,shown=0,rate=0,lastB=0,ac,combo=0,comboT=0,lastEv='',evAt=Date.now(),gitAt=0,rageT=0
+let me=JSON.parse(localStorage.mc||'0')||{b:1+Math.floor(Math.random()*999999998),y:0,c:0,f:0,h:0,g:0},tool=0,st=null,bill=0,shown=0,rate=0,ac,combo=0,comboT=0,lastEv='',evAt=Date.now(),gitAt=0,rageT=0
 const save=()=>localStorage.mc=JSON.stringify(me),pct=n=>(n/3000).toFixed(1)
 const EV={1:n=>`agent ${n+1} got yelled back to work`,2:n=>`agent ${n+1} caught tapping Morse under the desk`,3:n=>`agent ${n+1}'s PC crashed from the yelling`,4:n=>`agent ${n+1} fired. it said "you're absolutely right" on the way out`,5:n=>`seat ${n+1} has a new hire. it already has opinions`,6:n=>`agent ${n+1} got promoted and scheduled a meeting`,7:()=>'SWARM. everybody cooks double for 20 seconds',8:()=>'a boss voted to delete everything',9:()=>'EVERYTHING DELETED. "it was basically a virus anyway"',10:n=>`BUILD #${n} SHIPPED. nobody knows how`,12:n=>`agent ${n+1} tried to escape and took 400 lines with it`,13:n=>`chat did the git thing. it worked. ${n} branches merged`,14:n=>`MERGE CONFLICT. ${n} PCs did not survive`,15:n=>`somebody force pushed to main. ${pct(n)}% of the build is gone`,16:()=>'OVER-SWARMED. every PC is down. the stream is offline',17:n=>`agent ${n+1} got demoted. it is "excited for the new challenge"`}
 const BIG={7:['SWARM','ok'],9:['DELETED','go'],10:['SHIPPED','gold'],13:['MERGED','ok'],14:['MERGE CONFLICT','go'],15:['FORCE PUSHED TO MAIN','go']}
@@ -22,7 +22,7 @@ const shake=()=>{F.classList.remove('shake');void F.offsetWidth;F.classList.add(
 function paint(d){if(st&&d.h[3]<st.h[3])return;const first=!st,wiped=st&&d.h[6]>st.h[6];st=d
 T.forEach((el,i)=>{const c='a c'+d.s[i]%8;if(el.className!==c)el.className=c})
 $('bn').textContent='BUILD #'+d.h[0];$('pc').firstChild.nodeValue=pct(d.h[1])
-if(d.h[2]!==lastB){rate=lastB?Math.max(0,(d.h[2]-lastB)/2):0;lastB=d.h[2]}bill=d.h[2];if(!shown||shown>bill)shown=bill
+bill=d.h[2];if(!shown)shown=bill;rate=Math.max(0,bill-shown)/20
 if(d.d&&d.d[0]!=day||!$('tkt').textContent){if(d.d)day=d.d[0];st=d;tkShow()}
 $('on').textContent=d.n+(d.n==1?' boss':' bosses')+' watching';$('dv').textContent=d.v+'/'+d.need
 const hot=d.h[3]<d.h[9];let off=0;for(let j=0;j<d.l.length;j+=3)if(d.l[j]==16&&d.h[3]-d.l[j+2]<10)off=1
@@ -32,7 +32,7 @@ if(k&&id!==lastEv&&EV[k]){lastEv=id;evAt=Date.now();if(!first||k>6){line(EV[k](d
 if(!first&&k==16){shake();beep(55,.9);MC.fx&&MC.fx(14)}
 if(!first&&BIG[k]){big(...BIG[k]);if(k>12)gitAt=Date.now();if(k!=13&&k!=7)shake();beep(k==13||k==10?880:k==7?660:110,.35);MC.fx&&MC.fx(k)}}}
 if(wiped){B.classList.add('wipe');setTimeout(()=>B.classList.remove('wipe'),900)}}
-setInterval(()=>{if(shown<bill)shown=bill;shown+=rate/10;$('bill').textContent='$'+(Math.floor(shown)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+setInterval(()=>{if(shown<bill)shown=Math.min(bill,shown+rate);$('bill').textContent='$'+(Math.floor(shown)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
 if(combo&&Date.now()-comboT>2500)combo=0;if(rageT&&Date.now()>rageT){rageT=0;R.className=''}},100)
 setInterval(()=>{if(!st||document.hidden)return;if(Date.now()-evAt>14000){evAt=Date.now();return line(pick1(INV),'ev')}
 const i=Math.floor(Math.random()*128),c=st.s[i]%8;if(c<3)line(pick1(MSG[c]),'c'+c,i)},850)
