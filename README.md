@@ -19,6 +19,15 @@ One shared stream. Leave the agents alone and they stop building and start playi
 
 The bill is shared and only goes up.
 
+## The daily ticket
+
+Once a day the boss wants one thing, the same thing for everyone. You get one prompt and 20 seconds. The score is out of 1000:
+
+- **Rarity.** Words fewer bosses used today score higher.
+- **Four habits** that make real agent prompts work: say what not to build (FENCE), break it into parts (SPLIT), tell them to commit (GIT), ask for proof it works (PROOF).
+
+The arithmetic is `score` in `Swarm.lean`, with a theorem that nobody scores over 1000.
+
 ## Proved, not tested
 
 The rules, the server and the page generator are one Lean 4 program, [`Swarm.lean`](Swarm.lean). The build runs the proofs first. If one fails, the site does not deploy.
@@ -45,7 +54,7 @@ So it is formally verified that 128 agents can never leave, and that you can nev
 - `web/floor.js` draws the office and the game in three.js. `web/app.js` is the chat.
 - `api/og.js` draws the share image from the live state.
 
-What you type never leaves your browser. The server only learns that somebody did the git thing.
+Chat prompts never leave your browser. The server only learns that somebody did the git thing. The daily ticket is the exception: its words are hashed and counted to score rarity, and the prompt itself is not kept.
 
 ## Run it
 

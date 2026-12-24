@@ -171,6 +171,13 @@ theorem forever (n : Nat) (w : W) (h : w.seats.length = SEATS) (h0 : w.out = 0) 
   | zero => exact ⟨h, h0⟩
   | succ n ih => exact ih (tick1 w) (tick_headcount w h) (by rw [tick_no_escape]; exact h0)
 
+/-- The daily ticket. rare: how unusual your words were today, 0 to 100. habits: how many of the four
+    prompt habits you hit (fence, split, git, proof). -/
+def score (rare habits : Nat) : Nat := min rare 100 * 6 + min habits 4 * 100
+
+/-- Nobody scores over 1000. Not even you. -/
+theorem score_cap (r h : Nat) : score r h ≤ 1000 := by unfold score; omega
+
 /-! ## Wire format: one line of numbers in, one line out. -/
 
 def stN : St → Nat | .cook => 0 | .slack => 1 | .esc => 2 | .down => 3 | .empty => 4
@@ -199,6 +206,7 @@ def nums (s : String) : List Nat := (s.splitOn " ").filterMap String.toNat?
 
 /-- "T now state…" lets time pass. "A now boss kind seat bosses state…" is a click. -/
 def handle (line : String) : String :=
+  if line.startsWith "S" then (match nums line with | r :: h :: _ => toString (score r h) | _ => "bad") else
   match nums line with
   | now :: rest =>
     if line.startsWith "A" then

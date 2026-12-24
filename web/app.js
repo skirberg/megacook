@@ -23,6 +23,7 @@ function paint(d){if(st&&d.h[3]<st.h[3])return;const first=!st,wiped=st&&d.h[6]>
 T.forEach((el,i)=>{const c='a c'+d.s[i]%8;if(el.className!==c)el.className=c})
 $('bn').textContent='BUILD #'+d.h[0];$('pc').firstChild.nodeValue=pct(d.h[1])
 if(d.h[2]!==lastB){rate=lastB?Math.max(0,(d.h[2]-lastB)/2):0;lastB=d.h[2]}bill=d.h[2];if(!shown||shown>bill)shown=bill
+if(d.d&&d.d[0]!=day||!$('tkt').textContent){if(d.d)day=d.d[0];st=d;tkShow()}
 $('on').textContent=d.n+(d.n==1?' boss':' bosses')+' watching';$('dv').textContent=d.v+'/'+d.need
 const hot=d.h[3]<d.h[9];let off=0;for(let j=0;j<d.l.length;j+=3)if(d.l[j]==16&&d.h[3]-d.l[j+2]<10)off=1
 B.classList.toggle('hot',hot);B.classList.toggle('off',!!off);$('sw').disabled=!hot&&d.h[3]<d.h[9]+60;$('sw').textContent=hot?'SWARM HARDER':'SWARM'
@@ -52,10 +53,24 @@ F.addEventListener('click',e=>{const el=e.target.closest('.a');if(el){const r=el
 const pick=k=>{tool=k;B.className=B.className.replace(/t\d/,'t'+k);document.querySelectorAll('.tools [data-k]').forEach(b=>b.classList.toggle('on',+b.dataset.k==k))}
 document.querySelectorAll('.tools [data-k]').forEach(b=>b.onclick=()=>pick(+b.dataset.k))
 addEventListener('keydown',e=>{if(e.target.id=='q')return;if('123'.includes(e.key)&&!e.metaKey&&!e.ctrlKey)pick(e.key-1);else if(e.key=='/'||e.key=='Enter'){e.preventDefault();$('q').focus()}})
-$('cmd').onsubmit=e=>{e.preventDefault();const t=($('q').value.trim()||'do the git thing').slice(0,60),m=MINE(t).sort(()=>Math.random()-.5).slice(0,4);$('q').value='';me.g=(me.g||0)+1;save();you();beep(660,.12)
+$('cmd').onsubmit=e=>{e.preventDefault();const t=($('q').value.trim()||'do the git thing').slice(0,80),tkd=!!tkEnd;if(tkd)tkSend(t)
+const m=MINE(t).sort(()=>Math.random()-.5).slice(0,4);$('q').value='';me.g=(me.g||0)+1;save();you();beep(660,.12)
 line(t,'me',-1);m.forEach((s,j)=>setTimeout(()=>line(s,'c0',Math.floor(Math.random()*128)),200+j*220))
-const t0=Date.now();act(5,0).then(()=>{if(gitAt<t0)line('the swarm is still on the last prompt. give it 5 seconds','ev')})}
+const t0=Date.now();if(tkd)return;act(5,0).then(()=>{if(gitAt<t0)line('the swarm is still on the last prompt. give it 5 seconds','ev')})}
 $('sw').onclick=()=>{beep(880,.3);act(3,0)}
 $('del').onclick=()=>{beep(90,.4);act(4,0).then(()=>{if(st&&st.v&&st.v<st.need)line(`${st.need-st.v} more ${st.need-st.v==1?'boss':'bosses'} needed to delete everything. send them the link`,'ev bad')})}
+const TK=['a racing game. the cars need to roll','a parkour game i get addicted to in 8 minutes','a game that makes me a billionaire','the game is boring. fix it','add a day-night cycle. nobody asked','a horror game but the monster is the bill','make the character move like my video','the music. all of it. now','a fishing game with zero fish','a tycoon game about running agents','multiplayer. by tonight','make it 10x better','a city builder where nothing gets built','a boss fight against HR','a rocket game. an original one','the loading screen is the game now']
+const HN=['FENCE','SPLIT','GIT','PROOF'],HT=['say what NOT to build','break it into parts agents can do at once','tell them to commit, so the work survives','ask for proof it works: a test, a run, a screenshot']
+let day=Math.floor(Date.now()/864e5),tkT=0,tkEnd=0
+const tkNo=()=>day-20810,left=()=>{const s=86400-Math.floor(Date.now()/1000)%86400;return Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m'}
+function tkShow(){const r=me.d&&me.d.day==day?me.d:null;$('tkn').textContent='TICKET #'+tkNo()+(r?' · '+Math.max(r.n,st&&st.d?st.d[1]:0)+' played today':st&&st.d&&st.d[1]?' · '+st.d[1]+' played today':'');$('tkt').textContent='the boss wants: '+TK[day%TK.length]
+$('tk').className='tk'+(r?' done':tkEnd?' run':'');if(!r)return
+const sq=r.hab.map(x=>x?'🟩':'⬛').join(''),miss=r.hab.indexOf(0),rk=r.score<300?'INTERN BOSS':r.score<550?'MIDDLE MANAGER':r.score<800?'SWARM LORD':'GENERATIONAL PROMPTER'
+const txt=`Megacook ticket #${tkNo()}\n${sq} ${r.score}/1000\n${r.n>4?`rarer than ${r.pct}% of bosses`:'boss #'+r.n+' today'} · ${rk}\n`
+$('tkr').innerHTML=`<strong>${r.score}<u>/1000</u></strong><span>${r.n>4?`rarer than <b>${r.pct}%</b> of ${r.n} bosses`:`boss #${r.n} today. it gets harder`}</span><ol>${r.hab.map((x,i)=>`<li class=${x?'y':'n'}>${HN[i]}`).join('')}</ol><em>${miss<0?'all four habits. '+rk:'missed '+HN[miss]+': '+HT[miss]}</em><a id=tks target=_blank rel=noopener>POST IT</a><small>next ticket in ${left()}</small>`
+$('tks').href='https://x.com/intent/post?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent('https://megacooking.vercel.app');$('tks').onclick=()=>{try{navigator.clipboard.writeText(txt+'https://megacooking.vercel.app')}catch(e){}}}
+function tkSend(t){clearInterval(tkT);tkEnd=0;$('q').placeholder='tell them what to build';return fetch('/api/s',{method:'POST',body:JSON.stringify({b:me.b,k:7,t})}).then(r=>r.ok?r.json():null).then(r=>{if(!r){line('one ticket a day, boss','ev bad');return tkShow()}me.d=r;save();tkShow();big(r.score+'/1000','gold',2600);beep(880,.4);line(`ticket #${tkNo()} graded: ${r.score}/1000`,'ev')}).catch(()=>tkShow())}
+$('tkgo').onclick=()=>{if(tkEnd)return;tkEnd=Date.now()+20000;tkShow();$('q').value='';$('q').placeholder='your one prompt';$('q').focus();beep(520,.15)
+tkT=setInterval(()=>{const l=tkEnd-Date.now();$('tkb').style.transform=`scaleX(${Math.max(0,l/20000)})`;if(l<=0)$('cmd').requestSubmit()},100)}
 const MC=window.MC={hit,say,fx:null,get st(){return st},get tool(){return tool}}
-you();pull();setInterval(()=>document.hidden||pull(),2000)})()
+you();tkShow();pull();setInterval(()=>document.hidden||pull(),2000)})()

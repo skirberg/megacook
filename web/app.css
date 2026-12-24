@@ -63,3 +63,14 @@ h1{font-size:clamp(44px,15vw,90px)}.bill strong{font-size:clamp(20px,6.5vw,40px)
 
 .offl{display:none;position:absolute;inset:0;z-index:9;background:#050607f5;place-content:center;justify-items:center;text-align:center;gap:14px}.off .offl{display:grid}.offl b{font:900 clamp(44px,11vw,150px)/.9 A;font-stretch:125%;color:var(--r);animation:bl 1s steps(2) infinite}.offl span{font:500 12px M;color:var(--dim);padding:0 20px}@keyframes bl{50%{opacity:.35}}
 .off .hud{z-index:10}.off .live{background:#3a3d3a;color:#999}
+.tk{position:relative;margin:0 10px;padding:10px 12px 12px;border:1px solid var(--o);border-radius:3px;background:#14110a;overflow:hidden}
+.tk small{font:500 10px M;color:var(--o);letter-spacing:.08em}.tk p{font:800 clamp(14px,1.5vw,18px)/1.15 A;font-stretch:110%;margin:4px 0 9px}
+#tkgo{appearance:none;border:0;width:100%;background:var(--o);color:var(--bg);font:800 12px A;font-stretch:125%;padding:10px;cursor:pointer;border-radius:2px}
+#tkb{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--o);transform-origin:left;display:none}.run #tkb{display:block}.run #tkgo{background:none;color:var(--o);box-shadow:inset 0 0 0 1px var(--o)}
+#tkr{display:none}.done #tkr{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}.done #tkgo,.done>p{display:none}
+#tkr strong{grid-row:span 2;font:900 clamp(34px,4vw,54px)/.9 A;font-stretch:120%;color:var(--o)}#tkr u{font-size:.3em;text-decoration:none;color:var(--dim)}
+#tkr span{font:500 11px M;color:var(--fg)}#tkr span b{color:var(--g)}#tkr ol{list-style:none;padding:0;display:flex;gap:4px}
+#tkr li{font:700 9px M;padding:2px 5px;border-radius:2px}#tkr .y{background:var(--g);color:var(--bg)}#tkr .n{box-shadow:inset 0 0 0 1px #3a3d3a;color:var(--dim)}
+#tkr em{grid-column:1/-1;font:500 11px/1.35 M;font-style:normal;color:#c4cac1;margin-top:6px}#tkr a{grid-column:1;margin-top:8px;background:var(--fg);color:var(--bg);font:800 11px A;font-stretch:125%;padding:7px 10px;text-decoration:none;text-align:center;border-radius:2px}#tkr small{margin-top:8px;color:var(--dim)}
+@media(max-width:900px){.title{display:none}.tk{margin:6px 6px 0;padding:8px 10px 10px}.tk p{margin:2px 0 6px}}
+#tkr ol{flex-wrap:wrap}#tkr span,#tkr ol{min-width:0}

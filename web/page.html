@@ -16,14 +16,15 @@
 <div class=tools><button data-k=0 class=on><kbd>1</kbd>YELL</button><button data-k=1><kbd>2</kbd>FIRE</button><button data-k=2><kbd>3</kbd>HIRE</button><button id=sw>SWARM</button><button id=del>DELETE <b id=dv>0/3</b></button></div>
 <aside class=chat><header><b>MEGACOOK</b><i class=live>LIVE</i><em id=on></em></header>
 <p class=title>128 agents are building a game. Chat is the boss.</p>
+<div id=tk class=tk><small id=tkn>TODAY'S TICKET</small><p id=tkt></p><button id=tkgo type=button>ONE PROMPT. 20 SECONDS. GO</button><div id=tkr></div><i id=tkb></i></div>
 <ol id=log class=log></ol>
-<form id=cmd><input id=q placeholder="tell them what to build" maxlength=60 autocomplete=off autocapitalize=off spellcheck=false enterkeyhint=send aria-label="tell the swarm what to build"><button>SEND</button></form></aside>
+<form id=cmd><input id=q placeholder="tell them what to build" maxlength=80 autocomplete=off autocapitalize=off spellcheck=false enterkeyhint=send aria-label="tell the swarm what to build"><button>SEND</button></form></aside>
 </div>
 <main>
 <section class=you><h2 id=rank>INTERN BOSS</h2><p id=tally></p><a id=post target=_blank rel=noopener>post your shift</a></section>
 <section class=proof><h2>Written in Lean 4. Proved, not tested.</h2>
 <p>If one theorem below fails, the site does not deploy.</p>
 <pre>{{PROOF}}</pre>
-<p class=fine>Imaginary bill. What you type stays in your browser. Not affiliated with any streamer or AI lab.</p></section>
+<p class=fine>Imaginary bill. Chat prompts stay in your browser. The daily ticket counts your words to score how rare they are and never keeps the prompt. Not affiliated with any streamer or AI lab.</p></section>
 </main>
 <script>{{JS}}</script><script type=module src=/floor.js></script></body></html>
