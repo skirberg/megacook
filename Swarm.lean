@@ -79,7 +79,7 @@ def seatAct (kind r : Nat) (s : Seat) : Seat :=
   | 0, .esc => { s with st := .cook, t := 0 }
   | 0, .cook => if r < 200 then { s with st := .down, t := 0 } else s
   | 1, .empty => s
-  | 1, _ => { s with st := .empty, lvl := 0, t := 0 }
+  | 1, _ => if s.lvl > 0 then { s with lvl := s.lvl - 1 } else { s with st := .empty, lvl := 0, t := 0 }
   | 2, .empty => { s with st := .cook, lvl := 0, t := 0 }
   | 2, .cook => if s.lvl < 3 then { s with lvl := s.lvl + 1 } else s
   | _, _ => s
@@ -93,7 +93,7 @@ def price (kind : Nat) (s : Seat) : Nat :=
 def event (kind r : Nat) (s : Seat) : Nat :=
   match kind, s.st with
   | 0, .slack => 1 | 0, .esc => 2 | 0, .cook => if r < 200 then 3 else 0
-  | 1, .empty => 0 | 1, _ => 4
+  | 1, .empty => 0 | 1, _ => if s.lvl > 0 then 17 else 4
   | 2, .empty => 5 | 2, .cook => if s.lvl < 3 then 6 else 0
   | _, _ => 0
 
@@ -103,10 +103,14 @@ def gitSeat (seed tick : Nat) (s : Seat) : Seat :=
   | .cook => if rnd seed tick s.id 9 < 250 then { s with st := .down, t := 0 } else s
   | _ => s
 
+/-- Over-swarm: every PC that has somebody at it goes down at once. -/
+def overSeat (s : Seat) : Seat := match s.st with | .empty => s | _ => { s with st := .down, t := 0 }
+
 def cooks (s : Seat) : Nat := match s.st with | .cook => 1 + s.lvl | _ => 0
 def downs (s : Seat) : Nat := match s.st with | .down => 1 | _ => 0
 
-/-- A boss does something. kind: 0 yell, 1 fire, 2 hire or promote, 3 swarm, 4 vote to delete everything,
+/-- A boss does something. kind: 0 yell, 1 fire (a promoted agent is demoted first), 2 hire or promote,
+    3 swarm (swarm again while one is running and the whole office overheats), 4 vote to delete everything,
     5 do the git thing: 60% it merges, 28% merge conflict, 12% somebody force pushes to main. -/
 def act (w : W) (boss kind seat n : Nat) : W :=
   let r := rnd w.seed w.tick seat (boss % 1000 + 2)
@@ -114,6 +118,7 @@ def act (w : W) (boss kind seat n : Nat) : W :=
   let ev := match tgt with | some s => event kind r s | none => 0
   let pr := match tgt with | some s => price kind s | none => 0
   let canSwarm := kind = 3 && w.tick ≥ w.swarm + 60
+  let over := kind = 3 && w.tick < w.swarm
   let canGit := kind = 5 && w.tick ≥ w.git + 5
   let g := rnd w.seed w.tick 500 (boss % 1000 + 3)
   let gev := if canGit then (if g < 600 then 13 else if g < 880 then 14 else 15) else 0
@@ -121,17 +126,17 @@ def act (w : W) (boss kind seat n : Nat) : W :=
   let gn := if gev = 13 then sum cooks w.seats else if gev = 14 then sum downs hit - sum downs w.seats else w.prog / 10
   let vs := if kind = 4 then (boss, w.tick) :: w.votes.filter (fun v => v.1 ≠ boss && v.2 + 60 ≥ w.tick) else w.votes
   let wipe := kind = 4 && vs.length ≥ 3 + n / 4
-  let ev2 := if wipe then 9 else if kind = 4 then 8 else if canSwarm then 7 else if kind = 5 then gev else ev
+  let ev2 := if wipe then 9 else if kind = 4 then 8 else if over then 16 else if canSwarm then 7 else if kind = 5 then gev else ev
   { w with
-    bill := w.bill + (pr + (if canSwarm then 50000 else 0) + (if canGit then 10000 else 0))
+    bill := w.bill + (pr + (if canSwarm then 50000 else 0) + (if over then 100000 else 0) + (if canGit then 10000 else 0))
     caught := if ev = 2 then w.caught + 1 else w.caught
-    swarm := if canSwarm then w.tick + 20 else w.swarm
+    swarm := if canSwarm then w.tick + 20 else if over then w.tick else w.swarm
     git := if canGit then w.tick else w.git
     prog := if wipe then 0 else if gev = 13 then w.prog + 40 * gn else if gev = 15 then w.prog - gn else w.prog
     build := if wipe then w.build + 1 else w.build
     wiped := if wipe then w.wiped + 1 else w.wiped
     votes := if wipe then [] else vs
-    seats := if wipe then fresh else if kind < 3 then w.seats.map (fun s => if s.id = seat then seatAct kind r s else s) else if gev = 14 then hit else w.seats
+    seats := if wipe then fresh else if kind < 3 then w.seats.map (fun s => if s.id = seat then seatAct kind r s else s) else if over then w.seats.map overSeat else if gev = 14 then hit else w.seats
     log := if ev2 = 0 then w.log else push w (ev2, if kind = 5 then gn else seat, w.tick) }
 
 /-! ## Proofs. Lean checks these every time the site is built. If one fails, the deploy fails. -/
@@ -147,7 +152,7 @@ theorem tick_headcount (w : W) (h : w.seats.length = SEATS) : (tick1 w).seats.le
 
 /-- Headcount: nothing a boss does adds or removes a seat. -/
 theorem act_headcount (w : W) (b k s n : Nat) (h : w.seats.length = SEATS) : (act w b k s n).seats.length = SEATS :=
-  ite_len fresh_len (ite_len (by rw [List.length_map]; exact h) (ite_len (by rw [List.length_map]; exact h) h))
+  ite_len fresh_len (ite_len (by rw [List.length_map]; exact h) (ite_len (by rw [List.length_map]; exact h) (ite_len (by rw [List.length_map]; exact h) h)))
 
 /-- The bill never goes down. Not when time passes. -/
 theorem tick_bill (w : W) : w.bill ≤ (tick1 w).bill := Nat.le_add_right _ _

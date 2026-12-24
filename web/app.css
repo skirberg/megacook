@@ -60,3 +60,6 @@ button:focus-visible,a:focus-visible,#cmd:focus-within{outline:2px solid var(--o
 .tools{padding:6px}.tools kbd{display:none}.tools button{padding:11px 2px;font-size:11px;font-stretch:100%}.log{padding:4px 12px}.log li{font-size:11.5px;padding:2px 0}
 h1{font-size:clamp(44px,15vw,90px)}.bill strong{font-size:clamp(20px,6.5vw,40px)}#rage{top:42%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.offl{display:none;position:absolute;inset:0;z-index:9;background:#050607f5;place-content:center;justify-items:center;text-align:center;gap:14px}.off .offl{display:grid}.offl b{font:900 clamp(44px,11vw,150px)/.9 A;font-stretch:125%;color:var(--r);animation:bl 1s steps(2) infinite}.offl span{font:500 12px M;color:var(--dim);padding:0 20px}@keyframes bl{50%{opacity:.35}}
+.off .hud{z-index:10}.off .live{background:#3a3d3a;color:#999}

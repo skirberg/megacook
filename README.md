@@ -11,8 +11,9 @@ One shared stream. Leave the agents alone and they stop building and start playi
 | You do | What happens |
 | --- | --- |
 | **Yell** | A slacker goes back to work. Yell at someone who was working and their PC may crash. |
-| **Fire / Hire** | Empty a seat, or fill one and promote it. |
+| **Fire / Hire** | Empty a seat, or fill one and promote it. Fire a promoted agent and it gets demoted first. |
 | **Swarm** | Double speed for 20 seconds. Costs $500. |
+| **Swarm harder** | Swarm again while a swarm is running and the office overheats. Every PC goes down and the stream cuts to OFFLINE. Costs $1,000. |
 | **Delete** | Vote to wipe the whole build. |
 | **Type anything** | The git thing. Costs $100. It merges, or it is a merge conflict that takes PCs down, or somebody force pushes to main. |
 
