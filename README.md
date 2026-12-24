@@ -4,6 +4,10 @@
 
 Live: **https://megacooking.vercel.app**
 
+![An agent caught playing the game, explaining itself](docs/caught.png)
+
+The site opens on somebody who should be working. Yell, hear the excuse, and the camera pulls back to the other 127.
+
 ![128 desks on a red carpet, a half built game, and an empty boss chair](docs/desktop.png)
 
 One shared office. Leave the agents alone and they stop building and start playing the game, then pack a box and walk for the door, then their screens go blue. Everyone watching runs the same office:
@@ -19,13 +23,15 @@ One shared office. Leave the agents alone and they stop building and start playi
 
 The bill is shared and only goes up.
 
+Tap anyone who is working, or a name in the chat, and you go to their desk. They have a job title and something to say.
+
 ## Be the boss
 
 There is an empty chair at the back. Press **Be the boss** and your webcam cuts you out and puts you over the office. Yell out loud and the agents that were slacking go back to work. **Record a clip** saves ten seconds with the bill on it, ready to post. The cutout and the volume meter run in your tab, so no picture or sound is sent anywhere.
 
 ## Under the floor
 
-Scroll down and you fall through the building: the meeting room, the mail room, filing and legal. Each one is a part of how this works, and all four show live data. The screen in the meeting room is a real web page drawn inside the 3D scene with [HTML in Canvas](https://developer.chrome.com/blog/html-in-canvas) (Chrome 157 and up), and its button works. Other browsers get a drawn version of the same screen.
+Scroll down and you fall through the building: the meeting room, the mail room, filing and legal. Each one is a part of how this works, and all four show live data. Open a drawer to visit its agent, send something up the tube, or pull out a book to see what it promises. The screen in the meeting room is a real web page drawn inside the 3D scene with [HTML in Canvas](https://developer.chrome.com/blog/html-in-canvas) (Chrome 157 and up), and its button works. Other browsers get a drawn version of the same screen.
 
 ## It keeps itself up to date
 

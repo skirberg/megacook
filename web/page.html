@@ -12,6 +12,7 @@
 <b id=rage></b><p class=offl>Somebody over-swarmed the office. The bill is still running.</p>
 <button id=be type=button>Be the boss</button>
 <div id=mebar hidden><i id=vu></i><button id=clip type=button>Record a clip</button></div><p id=bn2 role=status></p>
+<div id=visit><h2 id=vn></h2><p id=vd></p><div><button id=vy type=button>Yell</button><button id=vf type=button>Fire</button><button id=vp type=button>Promote</button><button id=vb type=button>Back</button></div></div><p id=talk></p>
 <div class=tools><button data-k=0 class=on>Yell</button><button data-k=1>Fire</button><button data-k=2>Hire</button><i></i><button id=sw>Swarm</button><button id=del>Delete it <span id=dv>0/3</span></button></div>
 </section>
 <aside class=chat><header><b>Megacook</b><span id=on></span></header>
@@ -23,9 +24,9 @@
 <div id=hood>
 <section><h2>Meeting room</h2><p>The big screen is a real web page, live inside the 3D room. Its button works. Your computer is drawing this <span id=fps>60</span> times a second.</p>
 <div id=panel><header>Megacook</header><ol id=plog></ol><footer><button id=py type=button>Yell at three of them</button><span id=pyn></span></footer></div></section>
-<section><h2>Mail room</h2><p>Everything you do goes through this tube to the server and back. The last trip took <span id=ms>a few</span> milliseconds. Yours are the red ones.</p></section>
-<section><h2>Filing</h2><p>One drawer per agent, pulled out as far as it has gone without changing its mind. One program of {{LINES}} lines moves all 128.</p></section>
-<section><h2>Legal</h2><p>{{COUNT}} rules are proved, not tested. The bill can never go down and nobody can ever leave. If a proof breaks, the site does not ship.</p><details><summary>Read the proofs</summary><pre>{{PROOF}}</pre></details></section>
+<section><h2>Mail room</h2><p>Everything you do goes through this tube to the server and back. The last trip took <span id=ms>a few</span> milliseconds. Yours are the red ones. Press the tube to send one.</p></section>
+<section><h2>Filing</h2><p>One drawer per agent, pulled out as far as it has gone without changing its mind. One program of {{LINES}} lines moves all 128. Open a drawer to go and see its agent.</p><p id=fd role=status></p></section>
+<section><h2>Legal</h2><p>{{COUNT}} rules are proved, not tested. If one breaks, the site does not ship. Pull out a book to see what it promises.</p><p id=law role=status></p><details><summary>Read the proofs</summary><pre>{{PROOF}}</pre></details></section>
 </div>
 <section class=you><h2 id=rank>Intern boss</h2><p id=tally></p><a id=post target=_blank rel=noopener>Post your shift</a>
 <p class=fine><span id=ship></span>The bill is imaginary. Your camera and mic never leave this tab. Chat prompts stay in your browser. The daily ticket counts your words to score how rare they are and never keeps the prompt. Not affiliated with any streamer or AI lab. <a href=https://github.com/skirberg/megacook>The code</a>, version {{SHA}}.</p></section>

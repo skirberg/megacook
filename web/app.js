@@ -14,8 +14,9 @@ const MINE=t=>[t,`${t} (for real this time)`,`revert "${t}"`,`fix "${t}"`,`${t} 
 const YELL=['Back to work','Cook','Lock in','Megacook','I am paying for this','Everybody back to work','Zerg it','Before I get really mad','Generational','Mass swarm']
 const INV=["invoice: $412.00 for 'thinking'",'invoice: $1,200 for a 5090 an agent says it needs','invoice: $88 for snacks. agents do not eat','invoice: $640. one agent opened 128 sub-agents to rename a file','invoice: $2,000 for a meeting about the bill','invoice: $315 for apologizing']
 const beep=(f,d)=>{try{ac=ac||new AudioContext;const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.04;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-const tag=(cls,t,x,y,ms)=>{const p=document.createElement('div');p.className=cls;p.textContent=t;p.style.left=x+'px';p.style.top=y+'px';B.append(p);setTimeout(()=>p.remove(),ms)}
-const say=(i,x,y)=>{if(st&&!document.querySelector('.say'))tag('say',`Agent ${i+1}: `+pick1(SAY[Math.min(st.s[i]%8,4)]),x,y,2600)}
+const tag=(cls,t,x,y,ms)=>{const p=document.createElement('div');p.className=cls;p.textContent=t;p.style.left=x+'px';p.style.top=y+'px';B.append(p);setTimeout(()=>p.remove(),ms);return p}
+const say=(i,x,y)=>{if(st&&!document.querySelector('.say')){const p=tag('say',`Agent ${i+1}: `+pick1(SAY[Math.min(st.s[i]%8,4)]),x,y,3200);p.onclick=()=>{p.remove();MC.visit&&MC.visit(i)}}}
+L.addEventListener('click',e=>{const b=e.target.closest('b'),n=b&&/^Agent (\d+)/.exec(b.textContent);if(n&&MC.visit)MC.visit(n[1]-1)})
 function line(t,cls,who){if(who==null)t=t.replace(/^./,c=>c.toUpperCase());const li=document.createElement('li');li.className=cls||'';if(who!=null){const b=document.createElement('b');b.textContent=who<0?'You':'Agent '+(who+1);li.append(b)}li.append(t);L.append(li);const P=$('plog');P.append(li.cloneNode(true));while(P.children.length>7)P.firstChild.remove();while(L.children.length>40)L.firstChild.remove()}
 function big(t,cls,ms){if(MC.word)return MC.word(t,{ok:'#39ff88',gold:'#ffb000'}[cls]||'#ff3b30',ms||1600);R.textContent=t;R.className='go '+(cls||'');rageT=Date.now()+(ms||1600)}
 const shake=()=>{F.classList.remove('shake');void F.offsetWidth;F.classList.add('shake')}
@@ -46,9 +47,9 @@ function you(){const n=me.y+me.c+me.f+me.h+(me.g||0),r=n<10?'Intern boss':n<40?'
 $('tally').textContent=n?`${me.y} yelled at. ${me.c} escapes caught. ${me.f} fired. ${me.g||0} git thing${me.g==1?'':'s'}.`:'You have not yelled at anyone yet.'
 const t=`I'm a ${r} at Megacook.${st?` Build #${st.h[0]} is ${pct(st.h[1])}% shipped and the bill is $${Math.floor(st.h[2]/100).toLocaleString('en-US')}.`:''} ${me.y} yelled at, ${me.f} fired, did the git thing ${me.g||0}x.\n\n128 agents. Everyone is the boss.`
 $('post').href='https://x.com/intent/post?text='+encodeURIComponent(t)+'&url='+encodeURIComponent('https://megacooking.vercel.app')}
-function hit(i,x,y,soft,mute){if(!st)return;const c=st.s[i]%8,lv=(st.s[i]>>3)%8;let w='',good=0
+function hit(i,x,y,soft,mute,tl){if(!st)return;const c=st.s[i]%8,lv=(st.s[i]>>3)%8;let w='',good=0
 if(soft&&(MC.tool||c==0||c>2))return
-const tool=mute?0:MC.tool
+const tool=tl!=null?tl:mute?0:MC.tool
 if(tool==0){if(c==1){good=1;me.y++;st.s[i]-=1}else if(c==2){w='Caught';good=1;me.c++;st.s[i]-=2}else if(c==0)w=pick1(['Stop yelling at it','It was working','HR noted that']);else w=c==3?'Rebooting':'Nobody here'}
 if(tool==1){if(c==4)w='Already gone';else if(c!=3&&lv>0)w='Demoted';else{w='Fired';me.f++}}
 if(tool==2){if(c==4){w='Hired, $50';me.h++}else if(c==0&&lv<3){w='Promoted, $'+200*(lv+1);me.h++}else w=c==0?'Maxed out':'Not now'}
@@ -77,5 +78,5 @@ $('tks').href='https://x.com/intent/post?text='+encodeURIComponent(txt)+'&url='+
 function tkSend(t){clearInterval(tkT);tkEnd=0;$('q').placeholder='Tell them what to build';return fetch('/api/s',{method:'POST',body:JSON.stringify({b:me.b,k:7,t})}).then(r=>r.ok?r.json():null).then(r=>{if(!r){line('one ticket a day, boss','ev bad');return tkShow()}me.d=r;save();tkShow();big(r.score+'/1000','gold',2600);beep(880,.4);line(`ticket #${tkNo()} graded: ${r.score}/1000`,'ev')}).catch(()=>tkShow())}
 $('tkgo').onclick=()=>{if(tkEnd)return;tkEnd=Date.now()+20000;tkShow();$('q').value='';$('q').placeholder='Your one prompt';$('q').focus();beep(520,.15)
 tkT=setInterval(()=>{const l=tkEnd-Date.now();$('tkb').style.transform=`scaleX(${Math.max(0,l/20000)})`;if(l<=0)$('cmd').requestSubmit()},100)}
-const MC=window.MC={hit,say,fx:null,get st(){return st},get tool(){return tool}}
+const MC=window.MC={hit,say,line:i=>pick1(SAY[Math.min(st.s[i]%8,4)]).replace(/^./,c=>c.toUpperCase()),ping:()=>timed(fetch('/api/s'),1).then(r=>r.json()).then(paint).catch(()=>{}),fx:null,get st(){return st},get tool(){return tool}}
 you();tkShow();pull();setInterval(()=>document.hidden||pull(),2000)})()
