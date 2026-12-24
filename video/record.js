@@ -1,0 +1,20 @@
+const { chromium } = require('playwright'), fs = require('fs')
+;(async () => {
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+  const c = await b.newContext({ viewport: { width: 1280, height: 720 }, recordVideo: { dir: 'rec', size: { width: 1280, height: 720 } } })
+  const p = await c.newPage(), t0 = Date.now(), T = {}, mark = k => { T[k] = (Date.now() - t0) / 1000; console.log(k, T[k]) }
+  await p.goto('https://megacooking.vercel.app/'); await p.waitForTimeout(6000)
+  mark('idle'); await p.waitForTimeout(3500)
+  mark('yell')
+  for (let n = 0; n < 9; n++) { await p.evaluate(() => { const s = MC.st.s, i = s.findIndex(v => v % 8 == 1 || v % 8 == 2); if (i >= 0) MC.hit(i, 260 + (i % 16) * 34, 420 + Math.floor(i / 16) * 26) }); await p.waitForTimeout(330) }
+  await p.waitForTimeout(1200)
+  mark('git'); await p.click('#q'); await p.keyboard.type('add a casino', { delay: 70 }); await p.waitForTimeout(300); await p.keyboard.press('Enter'); await p.waitForTimeout(4200)
+  mark('swarm'); await p.click('#sw'); await p.waitForTimeout(2600)
+  mark('over'); await p.click('#sw'); await p.waitForTimeout(4500)
+  await p.waitForTimeout(7500)
+  mark('ticket'); await p.click('#tkgo'); await p.waitForTimeout(500); await p.keyboard.type('only one track, no menus. commit each part, then run a test lap', { delay: 38 }); await p.waitForTimeout(400)
+  mark('send'); await p.keyboard.press('Enter'); await p.waitForTimeout(4500)
+  mark('end'); T.banner = await p.$eval('#log', e => [...e.querySelectorAll('.ev')].map(x => x.textContent).slice(-6))
+  T.score = await p.$eval('#tkr', e => e.innerText.replace(/\n+/g, ' / '))
+  await c.close(); const v = await p.video().path(); fs.copyFileSync(v, 'public/site.webm'); fs.writeFileSync('marks.json', JSON.stringify(T, null, 1)); await b.close()
+})()
