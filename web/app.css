@@ -91,3 +91,4 @@ dialog{margin:auto;border:0;background:#0c0f0d;color:var(--fg);padding:14px;bord
 #hood section{max-width:none;justify-content:flex-end;padding-bottom:9svh}#hood section>*{position:relative}#hood h2{font-size:clamp(38px,12vw,64px)}}
 #hood section>*{background:#07080acc;box-shadow:0 0 26px 18px #07080acc;width:fit-content}
 .off .say{display:none}
+#bn2:empty{display:none}
