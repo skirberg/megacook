@@ -89,6 +89,7 @@ dialog{margin:auto;border:0;background:#0c0f0d;color:var(--fg);padding:14px;bord
 .me .key,.me .say{display:none}
 @media(max-width:900px){.app{grid-template:"stage" 54svh "tools" auto "chat" 1fr/1fr}.chat{border-top:0;background:linear-gradient(#07080a00,#07080ae6 12%)}.chair{bottom:6px}#be{padding:11px 20px}
 #hood section{max-width:none;justify-content:flex-end;padding-bottom:9svh}#hood section>*{position:relative}#hood h2{font-size:clamp(38px,12vw,64px)}}
-#hood section>*{background:#07080acc;box-shadow:0 0 26px 18px #07080acc;width:fit-content}
+#hood section{position:relative}#hood section::before{content:'';position:absolute;z-index:-1;inset:22% -8% 22% calc(var(--pad)*-1);background:radial-gradient(closest-side,#07080ae6 55%,#07080a00)}
 .off .say{display:none}
 #bn2:empty{display:none}
+@media(max-width:900px){#hood section::before{inset:56% calc(var(--pad)*-1) 0;background:linear-gradient(#07080a00,#07080ae0 22%)}}
