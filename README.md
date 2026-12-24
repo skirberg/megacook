@@ -1,19 +1,19 @@
 # Megacook
 
-**128 AI agents are building a game. Chat is the boss.**
+**128 AI agents are building a game, and you're the boss.**
 
 Live: **https://megacooking.vercel.app**
 
-![The office at work, with the boss watching](docs/desktop.png)
+![128 desks on a red carpet, a half built game, and an empty boss chair](docs/desktop.png)
 
-One shared stream. Leave the agents alone and they stop building and start playing the game, then try to escape, then crash. Everyone watching runs the same office:
+One shared office. Leave the agents alone and they stop building and start playing the game, then pack a box and walk for the door, then their screens go blue. Everyone watching runs the same office:
 
 | You do | What happens |
 | --- | --- |
 | **Yell** | A slacker goes back to work. Yell at someone who was working and their PC may crash. |
 | **Fire / Hire** | Empty a seat, or fill one and promote it. Fire a promoted agent and it gets demoted first. |
 | **Swarm** | Double speed for 20 seconds. Costs $500. |
-| **Swarm harder** | Swarm again while a swarm is running and the office overheats. Every PC goes down and the stream cuts to OFFLINE. Costs $1,000. |
+| **Swarm harder** | Swarm again while a swarm is running and the office overheats. Every PC goes down and the lights go out. Costs $1,000. |
 | **Delete** | Vote to wipe the whole build. |
 | **Type anything** | The git thing. Costs $100. It merges, or it is a merge conflict that takes PCs down, or somebody force pushes to main. |
 
@@ -21,16 +21,16 @@ The bill is shared and only goes up.
 
 ## Be the boss
 
-Press **BE THE BOSS** and your webcam cuts you out and puts you over the office. Yell out loud and the agents that were slacking go back to work. **CLIP IT** records ten seconds with the bill on it, ready to post. The cutout and the volume meter run in your tab, so no picture or sound is sent anywhere.
+There is an empty chair at the back. Press **Be the boss** and your webcam cuts you out and puts you over the office. Yell out loud and the agents that were slacking go back to work. **Record a clip** saves ten seconds with the bill on it, ready to post. The cutout and the volume meter run in your tab, so no picture or sound is sent anywhere.
 
 ## Under the floor
 
-Scroll down and the camera drops through the office into the four things that run it: the page, the wire, the rules and the proofs. All four show live data. The first is a real web page drawn inside the 3D scene with [HTML in Canvas](https://developer.chrome.com/blog/html-in-canvas) (Chrome 157 and up), and its button works. Other browsers get a drawn version of the same screen.
+Scroll down and you fall through the building: the meeting room, the mail room, filing and legal. Each one is a part of how this works, and all four show live data. The screen in the meeting room is a real web page drawn inside the 3D scene with [HTML in Canvas](https://developer.chrome.com/blog/html-in-canvas) (Chrome 157 and up), and its button works. Other browsers get a drawn version of the same screen.
 
 ## It keeps itself up to date
 
 - If nobody is watching, the office plays forward up to a day for the next visitor.
-- Every game that ships becomes a tower on the horizon, drawn from its build number.
+- Every game that ships stays on the carpet as a trophy, drawn from its build number.
 - The line count, the theorem list and the version on the page are read from the source at build time.
 
 ## The daily ticket
@@ -38,7 +38,7 @@ Scroll down and the camera drops through the office into the four things that ru
 Once a day the boss wants one thing, the same thing for everyone. You get one prompt and 20 seconds. The score is out of 1000:
 
 - **Rarity.** Words fewer bosses used today score higher.
-- **Four habits** that make real agent prompts work: say what not to build (FENCE), break it into parts (SPLIT), tell them to commit (GIT), ask for proof it works (PROOF).
+- **Four habits** that make real agent prompts work: say what not to build (fence), break it into parts (split), tell them to commit (git), ask for proof it works (proof).
 
 The arithmetic is `score` in `Swarm.lean`, with a theorem that nobody scores over 1000.
 
@@ -65,7 +65,8 @@ So it is formally verified that 128 agents can never leave, and that you can nev
 
 - `Swarm.lean` compiles to a native binary. With no arguments it reads one line of numbers (the office plus an action) and prints the next office. With `--html` it prints the page.
 - `api/s.js` keeps that binary running inside a Vercel Function and passes requests through it.
-- `web/floor.js` draws the whole 3D world in three.js. `web/boss.js` is the webcam cutout and the clip recorder, loaded only when you press the button. `web/app.js` is the chat.
+- `model/office.py` models every object in Blender and bakes the soft light into it. It takes about five seconds and writes a 470 KB file. No engine download, no post-processing.
+- `web/floor.js` puts that file on screen with three.js and moves everyone. `web/boss.js` is the webcam cutout and the clip recorder, loaded only when you press the button. `web/app.js` is the chat.
 - `api/og.js` draws the share image from the live state.
 
 Chat prompts never leave your browser. The server only learns that somebody did the git thing. The daily ticket is the exception: its words are hashed and counted to score rarity, and the prompt itself is not kept.
@@ -82,13 +83,19 @@ sh build.sh
 
 `build.sh` installs Lean through elan if it is missing, checks the proofs, and writes the site to `public/`. Deploy the folder to Vercel as it is.
 
+To change the furniture, `pip install bpy`, then:
+
+```bash
+python model/office.py
+```
+
 ## Known limits
 
 - The office lives in the memory of one server instance, so under load two visitors can see different offices.
-- three.js is most of the page weight.
+- three.js and the office model are most of the page weight, about 390 KB together once compressed.
 
 ## License
 
 MIT. Fork it and make them build something worse.
 
-Not affiliated with any streamer or AI lab. The bill is imaginary.
+Type is Special Gothic, under the Open Font License. Not affiliated with any streamer or AI lab. The bill is imaginary.

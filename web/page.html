@@ -1,36 +1,34 @@
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Megacook LIVE: 128 agents build a game</title><link rel=preload href=/a.woff2 as=font type=font/woff2 crossorigin>
+<title>Megacook: 128 agents, and you're the boss</title><link rel=preload href=/condensed.woff2 as=font type=font/woff2 crossorigin><link rel=modulepreload href=/floor.js><link rel=preload href=/office.glb as=fetch crossorigin><link rel=preload href=/gothic.woff2 as=font type=font/woff2 crossorigin>
 <meta name=description content="128 AI agents, one build, one bill, and everyone on the internet is the boss. Watch them build a game live. Type in chat and they do it. Sort of.">
-<meta property=og:title content="Megacook: do the git thing">
-<meta property=og:description content="128 agents. One build. Everyone is the boss. Nobody knows what git does.">
+<meta property=og:title content="Megacook: 128 agents, and you're the boss">
+<meta property=og:description content="They are building a game together. Yell at them. Nobody knows what git does.">
 <meta property=og:image content="https://megacooking.vercel.app/api/og"><meta name=twitter:card content=summary_large_image>
-<meta name=theme-color content="#07080a"><link rel=icon href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%2307080a'/%3E%3Crect x='1' y='1' width='2' height='2' fill='%2339ff88'/%3E%3Crect x='5' y='1' width='2' height='2' fill='%23ff3df2'/%3E%3Crect x='1' y='5' width='2' height='2' fill='%23ffb000'/%3E%3Crect x='5' y='5' width='2' height='2' fill='%231d3bff'/%3E%3C/svg%3E">
-<style>{{CSS}}</style></head><body class=t0>
+<meta name=theme-color content="#c8402b"><link rel=icon href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8402b'/%3E%3Cpath d='M10 5h12v12H10zM7 19h18v4H7zM14 23h4v4h-4zM9 26h14v2H9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>{{CSS}}</style></head><body class=t0 data-room=0>
 <div class=app>
 <section id=floor class=stage><div class=grid>{{TILES}}</div>
-<div class=hud><div><small id=bn>BUILD #1</small><h1 id=pc>0.0<u>%</u></h1></div><div class=bill><small>THE BILL</small><strong id=bill>$0.00</strong></div></div>
-<b id=rage></b>
-<div class=offl><b>OFFLINE</b><span>somebody over-swarmed the office. the bill is still running.</span></div>
-<div class=chair><div id=mebar hidden><i id=vu></i><button id=clip type=button>CLIP IT</button></div><button id=be type=button>BE THE BOSS</button><p id=bn2 role=status></p></div>
-<ul class=key><li class=k0>building<li class=k1>playing it instead<li class=k2>escaping<li class=k3>crashed<li class=k4>fired</ul>
+<h1>128 agents are building game <span id=bn>1</span>.<br>It's <span id=pc>0.0<i>%</i></span> done.<br>The bill is <span id=bill>$0.00</span>.</h1>
+<b id=rage></b><p class=offl>Somebody over-swarmed the office. The bill is still running.</p>
+<button id=be type=button>Be the boss</button>
+<div id=mebar hidden><i id=vu></i><button id=clip type=button>Record a clip</button></div><p id=bn2 role=status></p>
+<div class=tools><button data-k=0 class=on>Yell</button><button data-k=1>Fire</button><button data-k=2>Hire</button><i></i><button id=sw>Swarm</button><button id=del>Delete it <span id=dv>0/3</span></button></div>
 </section>
-<div class=tools><button data-k=0 class=on><kbd>1</kbd>YELL</button><button data-k=1><kbd>2</kbd>FIRE</button><button data-k=2><kbd>3</kbd>HIRE</button><button id=sw>SWARM</button><button id=del>DELETE <b id=dv>0/3</b></button></div>
-<aside class=chat><header><b>MEGACOOK</b><i class=live>LIVE</i><em id=on></em></header>
-<p class=title>128 agents are building a game. Chat is the boss.</p>
-<div id=tk class=tk><small id=tkn>TODAY'S TICKET</small><p id=tkt></p><button id=tkgo type=button>ONE PROMPT. 20 SECONDS. GO</button><div id=tkr></div><i id=tkb></i></div>
+<aside class=chat><header><b>Megacook</b><span id=on></span></header>
+<div id=tk class=tk><small id=tkn>Today's ticket</small><p id=tkt></p><button id=tkgo type=button>One prompt, 20 seconds</button><div id=tkr></div><i id=tkb></i></div>
 <ol id=log class=log></ol>
-<form id=cmd><input id=q placeholder="tell them what to build" maxlength=80 autocomplete=off autocapitalize=off spellcheck=false enterkeyhint=send aria-label="tell the swarm what to build"><button>SEND</button></form></aside>
+<form id=cmd><input id=q placeholder="Tell them what to build" maxlength=80 autocomplete=off autocapitalize=off spellcheck=false enterkeyhint=send aria-label="Tell the agents what to build"><button>Send</button></form></aside>
 </div>
 <main>
 <div id=hood>
-<section><h2>Under the floor</h2><p>That screen is a real web page inside the 3D world. Press its button. Your browser is drawing all of this at <b id=fps>60</b> frames a second.</p>
-<div id=panel><header><b>MEGACOOK</b> live, in 3D</header><ol id=plog></ol><footer><button id=py type=button>YELL AT THREE OF THEM</button><span id=pyn></span></footer></div></section>
-<section><h2>The wire</h2><p>The last message to the server came back in <b><span id=ms>...</span> ms</b>. Every orange block is something you did.</p></section>
-<section><h2>The rules</h2><p>The whole office is a row of numbers. Each bar is one agent, as tall as how long it has been doing that. One program of <b>{{LINES}} lines</b> moves them all.</p></section>
-<section><h2>The proofs</h2><p><b>{{COUNT}} theorems</b> say the bill never goes down and nobody ever gets out. If one fails, this site does not go live.</p><details><summary>read them</summary><pre>{{PROOF}}</pre></details></section>
+<section><h2>Meeting room</h2><p>The big screen is a real web page, live inside the 3D room. Its button works. Your computer is drawing this <span id=fps>60</span> times a second.</p>
+<div id=panel><header>Megacook</header><ol id=plog></ol><footer><button id=py type=button>Yell at three of them</button><span id=pyn></span></footer></div></section>
+<section><h2>Mail room</h2><p>Everything you do goes through this tube to the server and back. The last trip took <span id=ms>a few</span> milliseconds. Yours are the red ones.</p></section>
+<section><h2>Filing</h2><p>One drawer per agent, pulled out as far as it has gone without changing its mind. One program of {{LINES}} lines moves all 128.</p></section>
+<section><h2>Legal</h2><p>{{COUNT}} rules are proved, not tested. The bill can never go down and nobody can ever leave. If a proof breaks, the site does not ship.</p><details><summary>Read the proofs</summary><pre>{{PROOF}}</pre></details></section>
 </div>
-<section class=you><h2 id=rank>INTERN BOSS</h2><p id=tally></p><a id=post target=_blank rel=noopener>post your shift</a>
-<p class=fine><span id=ship></span>Imaginary bill. Your camera and mic never leave this tab. Chat prompts stay in your browser. The daily ticket counts your words to score how rare they are and never keeps the prompt. Not affiliated with any streamer or AI lab. <a href=https://github.com/skirberg/megacook>the code</a>, version {{SHA}}</p></section>
+<section class=you><h2 id=rank>Intern boss</h2><p id=tally></p><a id=post target=_blank rel=noopener>Post your shift</a>
+<p class=fine><span id=ship></span>The bill is imaginary. Your camera and mic never leave this tab. Chat prompts stay in your browser. The daily ticket counts your words to score how rare they are and never keeps the prompt. Not affiliated with any streamer or AI lab. <a href=https://github.com/skirberg/megacook>The code</a>, version {{SHA}}.</p></section>
 </main>
-<dialog id=cd><video id=cv controls playsinline loop autoplay></video><div><button id=cx type=button>SHARE IT</button><a id=cs>SAVE</a><button id=cc type=button onclick="cd.close()">CLOSE</button></div></dialog>
+<dialog id=cd><video id=cv controls playsinline loop autoplay></video><div><button id=cx type=button>Share</button><a id=cs>Save</a><button id=cc type=button onclick="cd.close()">Close</button></div></dialog>
 <script>window.BUILD={names:{{NAMES}}}</script><script>{{JS}}</script><script type=module src=/floor.js></script></body></html>

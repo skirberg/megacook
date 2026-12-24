@@ -1,1 +1,1 @@
-{"name":"megacook","private":true,"type":"module","dependencies":{"@fontsource-variable/anybody":"^5","@fontsource-variable/martian-mono":"^5","@mediapipe/tasks-vision":"^1.5.0","@vercel/blob":"^2","@vercel/og":"^0.8","esbuild":"^0.28.2","three":"^0.188.0"}}
+{"name":"megacook","private":true,"type":"module","dependencies":{"@fontsource-variable/special-gothic":"^5.3.1","@fontsource/special-gothic-condensed-one":"^5.3.1","@mediapipe/tasks-vision":"^1.5.0","@vercel/blob":"^2","@vercel/og":"^0.8","esbuild":"^0.28.2","three":"^0.188.0"}}
