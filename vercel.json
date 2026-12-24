@@ -1,0 +1,1 @@
+{"framework":null,"buildCommand":"sh build.sh","outputDirectory":"public","functions":{"api/s.js":{"includeFiles":"bin/**"}}}

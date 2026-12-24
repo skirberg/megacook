@@ -1,0 +1,6 @@
+name = "swarm"
+defaultTargets = ["swarm"]
+
+[[lean_exe]]
+name = "swarm"
+root = "Swarm"

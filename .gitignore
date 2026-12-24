@@ -1,0 +1,7 @@
+node_modules/
+.lake/
+bin/
+public/
+.vercel/
+.env*
+*.txz

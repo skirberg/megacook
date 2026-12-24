@@ -1,0 +1,70 @@
+# Megacook
+
+**128 AI agents are building a game. Chat is the boss.**
+
+Live: **https://megacooking.vercel.app**
+
+![The office during a merge conflict](docs/desktop.png)
+
+One shared stream. Leave the agents alone and they stop building and start playing the game, then try to escape, then crash. Everyone watching runs the same office:
+
+| You do | What happens |
+| --- | --- |
+| **Yell** | A slacker goes back to work. Yell at someone who was working and their PC may crash. |
+| **Fire / Hire** | Empty a seat, or fill one and promote it. |
+| **Swarm** | Double speed for 20 seconds. Costs $500. |
+| **Delete** | Vote to wipe the whole build. |
+| **Type anything** | The git thing. Costs $100. It merges, or it is a merge conflict that takes PCs down, or somebody force pushes to main. |
+
+The bill is shared and only goes up.
+
+## Proved, not tested
+
+The rules, the server and the page generator are one Lean 4 program, [`Swarm.lean`](Swarm.lean). The build runs the proofs first. If one fails, the site does not deploy.
+
+```lean
+/-- The bill never goes down. Not whatever you click. -/
+theorem act_bill (w : W) (b k s n : Nat) : w.bill ≤ (act w b k s n).bill
+
+/-- Headcount: nothing a boss does adds or removes a seat. -/
+theorem act_headcount (w : W) (b k s n : Nat) (h : w.seats.length = SEATS) :
+    (act w b k s n).seats.length = SEATS
+
+/-- However long you leave them alone, still 128 seats and nobody out. -/
+theorem forever (n : Nat) (w : W) (h : w.seats.length = SEATS) (h0 : w.out = 0) :
+    (ticks n w).seats.length = SEATS ∧ (ticks n w).out = 0
+```
+
+So it is formally verified that 128 agents can never leave, and that you can never get your money back.
+
+## How it works
+
+- `Swarm.lean` compiles to a native binary. With no arguments it reads one line of numbers (the office plus an action) and prints the next office. With `--html` it prints the page.
+- `api/s.js` keeps that binary running inside a Vercel Function and passes requests through it.
+- `web/floor.js` draws the office and the game in three.js. `web/app.js` is the chat.
+- `api/og.js` draws the share image from the live state.
+
+What you type never leaves your browser. The server only learns that somebody did the git thing.
+
+## Run it
+
+```bash
+npm install
+```
+
+```bash
+sh build.sh
+```
+
+`build.sh` installs Lean through elan if it is missing, checks the proofs, and writes the site to `public/`. Deploy the folder to Vercel as it is.
+
+## Known limits
+
+- The office lives in the memory of one server instance, so under load two visitors can see different offices.
+- three.js is most of the page weight.
+
+## License
+
+MIT. Fork it and make them build something worse.
+
+Not affiliated with any streamer or AI lab. The bill is imaginary.
