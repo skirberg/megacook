@@ -1,0 +1,26 @@
+# The same build the site runs: the proofs first, then the page. A proof left out ("sorry") fails it too.
+name: proofs
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '23 9 * * 4' # weekly, so a new release of something it uses is caught without a commit
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proofs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: "! grep -nE '\\b(sorry|admit|axiom)\\b' Swarm.lean"
+      - run: npm ci
+      - run: bash build.sh
+      - run: test -s public/index.html && test -s public/floor.js
